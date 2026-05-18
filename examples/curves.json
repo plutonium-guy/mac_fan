@@ -1,0 +1,46 @@
+{
+  "_comment": "Example fan-curve presets. Copy to ~/.config/mac_fan_mpc/curves.json or pass with --config.",
+  "curves": {
+    "silent": {
+      "description": "Minimum audible noise. Holds 1000 rpm until 60°C, ramps slowly.",
+      "interval": 3,
+      "smoothing": 0.3,
+      "points": [
+        [40, 1000],
+        [60, 1500],
+        [75, 2200],
+        [85, 3000]
+      ]
+    },
+    "balanced": {
+      "description": "Default-ish curve. Audible above 65°C.",
+      "interval": 2,
+      "smoothing": 0.5,
+      "points": [
+        [40, 1100],
+        [55, 1600],
+        [70, 2400],
+        [85, 3500]
+      ]
+    },
+    "aggressive": {
+      "description": "Cooler chip, louder fans. Useful under sustained workloads.",
+      "interval": 1,
+      "smoothing": 0.8,
+      "points": [
+        [40, 1500],
+        [55, 2500],
+        [70, 3500]
+      ]
+    },
+    "stress-test": {
+      "description": "Lock fans near max while validating thermal headroom.",
+      "interval": 1,
+      "smoothing": 0.9,
+      "points": [
+        [40, 3000],
+        [70, 3500]
+      ]
+    }
+  }
+}
